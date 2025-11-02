@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+}
+
+/* Page background layer - separate from body for export control */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, #fdf7f9 0%, #f5eef7 50%, #f0e8ff 100%);
+  background-size: 200% 200%;
+  animation: slowShift 40s ease-in-out infinite alternate;
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Hide background during export */
+.is-exporting .page-bg {
+  opacity: 0 !important;
+}
+
+/* Nebula slow shift animation */
+@keyframes slowShift {
+  0% {
+    background-position: 50% 40%;
+  }
+  100% {
+    background-position: 70% 60%;
+  }
+}
+
+/* Glow ring around ball */
+.glow-ring {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd86b 0%, #ff7dc0 50%, #b383ff 100%);
+  filter: blur(35px);
+  opacity: 0.7;
+  z-index: -1;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+/* Ambient pulse for idle ball */
+@keyframes ambientPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 3.5s ease-in-out infinite;
+}
+
+/* Enhanced shake with ripple effect */
+@keyframes shakeRipple {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translate(-14px, -12px) rotate(-3deg) scale(1.04);
+  }
+  20% {
+    transform: translate(14px, 8px) rotate(3deg) scale(1.04);
+  }
+  30% {
+    transform: translate(-12px, 10px) rotate(-2.5deg) scale(1.03);
+  }
+  40% {
+    transform: translate(12px, -10px) rotate(2.5deg) scale(1.03);
+  }
+  50% {
+    transform: translate(-8px, 8px) rotate(-2deg) scale(1.02);
+  }
+  60% {
+    transform: translate(8px, -8px) rotate(2deg) scale(1.02);
+  }
+  70% {
+    transform: translate(-5px, 5px) rotate(-1deg) scale(1.01);
+  }
+  80% {
+    transform: translate(5px, -5px) rotate(1deg) scale(1.01);
+  }
+  90% {
+    transform: translate(-2px, 2px) rotate(-0.5deg) scale(1);
+  }
+}
+
+.animate-shake-ripple {
+  animation: shakeRipple 600ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Drifting gloss highlight */
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(8px, -5px);
+  }
+  50% {
+    transform: translate(-4px, 8px);
+  }
+  75% {
+    transform: translate(6px, 4px);
+  }
+}
+
+.animate-drift {
+  animation: drift 10s ease-in-out infinite;
+}
+
+/* Fortune text appearance */
+@keyframes fortuneAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fortune-appear {
+  animation: fortuneAppear 0.6s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+/* Text glow animation */
+@keyframes textGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(244, 223, 255, 0.5));
+  }
+}
+
+.animate-text-glow {
+  animation: textGlow 10s ease-in-out infinite;
+}
+
+/* Subtle bounce after fortune appears */
+@keyframes bounceSubtle {
+  0% {
+    transform: translateY(0);
+  }
+  15% {
+    transform: translateY(-8px);
+  }
+  30% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: bounceSubtle 0.8s ease-out;
+}
+
+/* Fade in for share button */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* Footer wiggle */
+@keyframes footerWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+}
+
+.animate-footer-wiggle:hover {
+  animation: footerWiggle 0.5s ease-in-out;
+}
+
+/* Utility Classes */
+@layer utilities {
+  .transition-400 {
+    transition-duration: 400ms;
+  }
+}
