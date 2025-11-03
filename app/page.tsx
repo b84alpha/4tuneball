@@ -87,7 +87,7 @@ export default function Home() {
           {fortuneText && (
             <div className="text-center animate-fadeIn" style={{ animationDelay: '1.5s' }}>
               <div className="font-mono text-xs text-gray-500/70 tracking-wide">
-                CA: solanaadress
+                CA: solana.adress
               </div>
             </div>
           )}
